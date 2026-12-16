@@ -276,6 +276,32 @@
     color: #fff;
   }
 
+  .project-button {
+    display: inline-block;
+    margin-top: 0.9rem;
+    margin-left: 0.8rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(45,80,22,0.14);
+    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+
+  .project-button:hover,
+  .project-button:focus-visible {
+    background: #1F3810;
+    border-color: #1F3810;
+    box-shadow: 0 6px 18px rgba(45,80,22,0.22);
+    transform: translateY(-1px);
+  }
+
   .research-tag {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.62rem;
@@ -515,20 +541,20 @@
   <div class="hero-inner">
     <div class="hero-top">
      <img src="images/profile.jpeg" alt="Adwait Patkhedkar" class="hero-photo">
-      <p class="hero-eyebrow" style="margin-bottom:0;">//SPIT Mumbai · RA at IIT Bombay</p>
+      <p class="hero-eyebrow" style="margin-bottom:0;">// SPIT Mumbai · IIT Bombay</p>
     </div>
     <h1 class="hero-name">
       Adwait<br><em>Patkhedkar</em>
     </h1>
     <p class="hero-desc">
-      Scientific Computing, Machine Learning and Signal Processing!
+      I build computational systems that make invisible information measurable, interpretable, and useful.
     </p>
     <div class="hero-tags">
-      <span class="tag">Quantum Chemistry</span>
-      <span class="tag">SciML</span>
-      <span class="tag">PINNs</span>
+      <span class="tag">Scientific Computing</span>
+      <span class="tag">Machine Learning</span>
+      <span class="tag">Computational Imaging</span>
       <span class="tag">EEG / BCI</span>
-      <span class="tag">Signal Processing</span>
+      <span class="tag">Human-AI Systems</span>
     </div>
   </div>
 </section>
@@ -539,20 +565,21 @@
     <p class="section-label">About</p>
     <div class="about-grid reveal">
       <div class="about-text">
-        <h2>Budding scientist with an engineering perspective</h2>
+        <h2>Engineering systems for seeing and understanding more</h2>
         <p>
-          Hi,I'm an undergraduate at SPIT (B.Tech Computer Engineering, CGPA 9.04; Minor in Signal Processing, 10/10) 
-          and a Research Intern at the Theoretical Molecular Sciences Lab, IIT Bombay — working on problems 
-          that sit at the intersection of science and modern machine learning.
+          Hi, I'm an undergraduate at SPIT studying Computer Engineering with a minor in Signal Processing,
+          and a research fellow at the Theoretical Molecular Sciences Lab, IIT Bombay.
+          My work sits at the intersection of scientific computing, machine learning, and human-centered technology.
         </p>
         <p>
-          My research spans Hamiltonian diagonalization in exponentially large Hilbert spaces using the DICE/SHCI 
-          solver, basis-set extrapolation studies, generative ML for quantum wavefunctions, neuroscience and statistics, some rudimentary work on optics and data science ,and mechanistic 
-          validation frameworks for scientific ML models.
+          I have worked on Hamiltonian diagonalization in large Hilbert spaces, generative models for quantum
+          wavefunctions, EEG and statistical analysis, THz optics, and mechanistic interpretability for physics-informed
+          neural networks. Across these projects, I am interested in uncovering the representations and relationships
+          that allow complex systems to become more observable and intelligible.
         </p>
         <p>
-          I have a long-term bet on Scientific Machine Learning as the foundational framework 
-          for solving the most pressing problems of humanity!
+          My longer-term goal is to develop and evaluate computational systems that amplify human perception,
+          reasoning, communication, and creativity.
         </p>
       </div>
       <div class="about-meta">
@@ -567,7 +594,7 @@
         </div>
         <div class="meta-block">
           <div class="label">Minor</div>
-          <div class="value">Signal Processing & Communication · 10/10</div>
+          <div class="value">Signal Processing & Communication</div>
         </div>
         <div class="meta-block">
           <div class="label">Primary Interests</div>
@@ -633,6 +660,9 @@
           </div>
           <a href="images/arch.jpg" target="_blank" rel="noopener" style="display:inline-block; margin-top:0.8rem; font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:#2D5016; letter-spacing:0.05em;">
   View Sys Arch →
+          </a>
+          <a href="https://giit-deployed.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-button">
+  View GIIT Project →
           </a>
         </div>
       </div>
@@ -822,7 +852,7 @@ Then what is the point in understanding them? Well, just like spherical cows don
           <span class="contact-link-label">GitHub</span>
           <span class="contact-link-value">github.com/adwaitdagitguy</span>
         </a>
-        <a href="https://linkedin.com/" target="_blank" class="contact-link">
+        <a href="https://www.linkedin.com/in/adwait-patkhedkar-csgrad" target="_blank" rel="noopener noreferrer" class="contact-link">
           <span class="contact-link-label">LinkedIn</span>
           <span class="contact-link-value">www.linkedin.com/in/adwait-patkhedkar-csgrad</span>
         </a>
@@ -837,7 +867,7 @@ Then what is the point in understanding them? Well, just like spherical cows don
 
 <footer>
   <span class="footer-name">Adwait Patkhedkar</span>
-  <span class="footer-copy">© 2026 · I Built this with purpose</span>
+  <span class="footer-copy">© 2026 · Adwait Patkhedkar</span>
 </footer>
 
 <script>
