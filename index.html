@@ -302,6 +302,124 @@
     transform: translateY(-1px);
   }
 
+  /* GALLERY */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .gallery-card {
+    border: 1px solid var(--rule);
+    background: rgba(255,255,255,0.18);
+    overflow: hidden;
+  }
+
+  .gallery-card:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .gallery-media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    display: block;
+    object-fit: cover;
+    border: 0;
+  }
+
+  .gallery-card:first-child .gallery-media {
+    aspect-ratio: 16 / 7;
+  }
+
+  .gallery-video-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    overflow: hidden;
+    background: var(--mono-bg);
+  }
+
+  .gallery-video-link img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.35s ease, filter 0.35s ease;
+  }
+
+  .gallery-video-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.38));
+    pointer-events: none;
+  }
+
+  .gallery-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 64px;
+    height: 64px;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 50%;
+    background: rgba(26,26,24,0.82);
+    color: #fff;
+    font-size: 1.25rem;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.22);
+  }
+
+  .gallery-video-link:hover img,
+  .gallery-video-link:focus-visible img {
+    transform: scale(1.015);
+    filter: brightness(0.92);
+  }
+
+  .gallery-copy {
+    padding: 1.4rem;
+  }
+
+  .gallery-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .gallery-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.35rem;
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+  }
+
+  .gallery-description {
+    color: var(--ink-muted);
+    font-size: 0.86rem;
+  }
+
+  .gallery-link {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+
+  .gallery-link:hover,
+  .gallery-link:focus-visible {
+    text-decoration: underline;
+  }
+
   .research-tag {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.62rem;
@@ -505,6 +623,10 @@
     .section-inner { padding: 4rem 1.4rem; }
     .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     .blog-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-card:first-child { grid-column: auto; }
+    .gallery-card:first-child .gallery-media { aspect-ratio: 16 / 10; }
+    .gallery-video-link { aspect-ratio: 16 / 10; }
     .research-item, .pub-item { grid-template-columns: 1fr; gap: 0.3rem; }
     .research-index, .pub-year { display: none; }
     footer { flex-direction: column; gap: 0.5rem; text-align: center; }
@@ -532,6 +654,7 @@
     <li><a href="#research">Research</a></li>
     <li><a href="#publications">Publications</a></li>
     <li><a href="#blog">Writing</a></li>
+    <li><a href="#gallery">Gallery</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -711,7 +834,7 @@
             <span class="research-tag">Optimization</span>
           </div>
           <a href="assets/Internship_logpose.pdf" target="_blank" rel="noopener" style="display:inline-block; margin-top:0.8rem; font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:#2D5016; letter-spacing:0.05em;">
-  View Summary →
+          View Presentation →
 </a>
         </div>
       </div>
@@ -823,6 +946,58 @@ Then what is the point in understanding them? Well, just like spherical cows don
         <span class="blog-readmore">Read →</span>
       </a>
 
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <p class="section-label">Hardware & Field Notes</p>
+    <div class="gallery-grid">
+      <article class="gallery-card reveal">
+        <a class="gallery-video-link"
+          href="https://www.youtube.com/watch?v=whDJM1NksCk"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open the hardware prototype video on YouTube">
+          <img src="images/painters_hand.png"
+            alt="Painter's Hand hardware project">
+        </a>
+        <div class="gallery-copy">
+          <p class="gallery-kicker">Maker work</p>
+          <h2 class="gallery-title">Painter's Hand</h2>
+          <p class="gallery-description">
+            Hardware exploration outside my usual computational stack.
+          </p>
+          <a class="project-button" href="https://www.youtube.com/watch?v=whDJM1NksCk" target="_blank" rel="noopener noreferrer" style="margin-left:0;">
+            Watch Video →
+          </a>
+        </div>
+      </article>
+
+      <a class="gallery-card reveal" href="https://www.hindustantimes.com/mumbai-news/roadeo-will-help-you-cross-thane-roads-safely/story-ErPOeDNPXiRAuvSIvPkheJ.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;">
+        <img class="gallery-media" src="images/roadeo.png" alt="Roadeo road-safety project">
+        <div class="gallery-copy">
+          <p class="gallery-kicker">In the news</p>
+          <h2 class="gallery-title">Roadeo</h2>
+          <p class="gallery-description">
+            A road-safety project featured by the Hindustan Times.
+          </p>
+          <span class="gallery-link">Read the article →</span>
+        </div>
+      </a>
+
+      <article class="gallery-card reveal">
+        <img class="gallery-media" src="images/drone.jpg" alt="Drone project">
+        <div class="gallery-copy">
+          <p class="gallery-kicker">Aerial systems</p>
+          <h2 class="gallery-title">From code to flight</h2>
+          <p class="gallery-description">
+            Explorations in sensing, control, and autonomous hardware.
+          </p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
